@@ -1,0 +1,17 @@
+{
+  "name": "@instago/whatsapp",
+  "version": "1.0.0",
+  "description": "Module whatsapp",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "instago",
+    "whatsapp"
+  ],
+  "files": [
+    "index.js",
+    "ReadMe.MD",
+    "LICENSE"
+  ]
+}
