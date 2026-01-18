@@ -1,34 +1,72 @@
-# @instago/whatsapp
+# module/whatsapp - V8 module
 
-WhatsApp helper backed by local `whatsmeowd` (WhatsMeow-based bridge).
+This module provides a small, workflow-friendly wrapper for sending and authenticating WhatsApp messages through a local bridge. It keeps the API intentionally narrow so workflows can stay compact and predictable.
 
-- Version: 1.0.0
-- Entry: index.js
-- Exports: `configure`, `authStart`, `authQr`, `authStatus`, `authLogout`, `sendText`, `sendMedia`, `sendTemplate`, `on`
-- Dependencies: `log@1.0.0`, `sys.http` (HTTP bridge)
+For more context on the platform hosting this module, see https://instago.ai.
 
-## Usage
+## Technical reference
+
+### Exports
+- `configure({ sessionId?, debug?, baseUrl? })`
+- `authStart({ sessionId?, deviceName? })`
+- `authQr({ sessionId? })`
+- `authStatus({ sessionId? })`
+- `authLogout({ sessionId? })`
+- `sendText({ to, text, sessionId? })`
+- `sendMedia({ to, dataBase64, mimeType, filename?, caption?, sessionId? })`
+- `sendTemplate({ to, name, languageCode?, components?, sessionId? })`
+- `on(event, handler)` (always returns `{ ok: false, error }`; events are handled by the core listener)
+
+### Configuration
+- `configure` allows you to set defaults:
+  - `sessionId` (default `default`)
+  - `baseUrl` (defaults to `http://127.0.0.1:3101` when not set or provided by env)
+  - `debug` (`true`, `'1'`, or `'true'` to enable request logging)
+- Supported env keys from `env.json`:
+  - `whatsmeowd.url`: base URL for the local whatsmeowd service.
+  - `whatsapp.sessionId`: session identifier used to separate WhatsApp logins.
+  - `whatsapp.deviceName`: device label shown during WhatsApp pairing.
+
+### Usage
 ```js
-const wa = require('whatsapp@1.0.0');
+const wa = require('whatsapp@latest');
 
 wa.configure({ sessionId: 'default' });
 
-// Auth (QR flow)
-await wa.authStart({ deviceName: 'hgi-v8' });
+const start = await wa.authStart({ deviceName: 'hgi-v8' });
 const qr = await wa.authQr();
 const status = await wa.authStatus();
+```
 
-// Send
+### Examples
+Send a text message:
+```js
+const wa = require('whatsapp@latest');
+
 await wa.sendText({ to: '+1234567890', text: 'Hello' });
+```
 
-// Events (emits sys.event "whatsapp.message")
-wa.on('message', (msg) => {
-  console.log('incoming', msg);
+Send media:
+```js
+const wa = require('whatsapp@latest');
+
+await wa.sendMedia({
+  to: '+1234567890',
+  dataBase64: '...',
+  mimeType: 'image/png',
+  filename: 'photo.png',
+  caption: 'Preview'
 });
 ```
 
-## Notes
-- Requires a local `whatsmeowd` service (bind `127.0.0.1`).
-- Configure base URL via `whatsmeowd.url` env or `configure({ baseUrl })`.
-- `sessionId` separates stored sessions (default: `default`).
-- `on(event, handler)` is not supported in this module. Incoming events are emitted by the core listener.
+Send a template message:
+```js
+const wa = require('whatsapp@latest');
+
+await wa.sendTemplate({
+  to: '+1234567890',
+  name: 'order_update',
+  languageCode: 'en',
+  components: []
+});
+```

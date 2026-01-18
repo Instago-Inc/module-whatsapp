@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>whatsapp Documentation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .intro {
+        font-size: 16px;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #cbd5f5;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+      a {
+        color: #93c5fd;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .code {
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>module/whatsapp - V8 module</h1>
+      <p class="intro">This module provides a small, workflow-friendly wrapper for sending and authenticating WhatsApp messages through a local bridge. It keeps the API intentionally narrow so workflows can stay compact and predictable.</p>
+      <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
+      <div class="section">
+        <h2>Technical reference</h2>
+        <h1>module/whatsapp - V8 module</h1>
+<p>This module provides a small, workflow-friendly wrapper for sending and authenticating WhatsApp messages through a local bridge. It keeps the API intentionally narrow so workflows can stay compact and predictable.</p>
+<p>For more context on the platform hosting this module, see https://instago.ai.</p>
+<h2>Technical reference</h2>
+<h3>Exports</h3>
+<ul>
+<li><code>configure({ sessionId?, debug?, baseUrl? })</code></li>
+<li><code>authStart({ sessionId?, deviceName? })</code></li>
+<li><code>authQr({ sessionId? })</code></li>
+<li><code>authStatus({ sessionId? })</code></li>
+<li><code>authLogout({ sessionId? })</code></li>
+<li><code>sendText({ to, text, sessionId? })</code></li>
+<li><code>sendMedia({ to, dataBase64, mimeType, filename?, caption?, sessionId? })</code></li>
+<li><code>sendTemplate({ to, name, languageCode?, components?, sessionId? })</code></li>
+<li><code>on(event, handler)</code> (always returns <code>{ ok: false, error }</code>; events are handled by the core listener)</li>
+</ul>
+<h3>Configuration</h3>
+<ul>
+<li><code>configure</code> allows you to set defaults:</li>
+<li><code>sessionId</code> (default <code>default</code>)</li>
+<li><code>baseUrl</code> (defaults to <code>http://127.0.0.1:3101</code> when not set or provided by env)</li>
+<li><code>debug</code> (<code>true</code>, <code>&#x27;1&#x27;</code>, or <code>&#x27;true&#x27;</code> to enable request logging)</li>
+<li>Supported env keys from <code>env.json</code>:</li>
+<li><code>whatsmeowd.url</code>: base URL for the local whatsmeowd service.</li>
+<li><code>whatsapp.sessionId</code>: session identifier used to separate WhatsApp logins.</li>
+<li><code>whatsapp.deviceName</code>: device label shown during WhatsApp pairing.</li>
+</ul>
+<h3>Usage</h3>
+<pre class="code"><code>
+const wa = require(&#x27;whatsapp@latest&#x27;);
+
+wa.configure({ sessionId: &#x27;default&#x27; });
+
+const start = await wa.authStart({ deviceName: &#x27;hgi-v8&#x27; });
+const qr = await wa.authQr();
+const status = await wa.authStatus();
+</code></pre>
+<h3>Examples</h3>
+<p>Send a text message:</p>
+<pre class="code"><code>
+const wa = require(&#x27;whatsapp@latest&#x27;);
+
+await wa.sendText({ to: &#x27;+1234567890&#x27;, text: &#x27;Hello&#x27; });
+</code></pre>
+<p>Send media:</p>
+<pre class="code"><code>
+const wa = require(&#x27;whatsapp@latest&#x27;);
+
+await wa.sendMedia({
+  to: &#x27;+1234567890&#x27;,
+  dataBase64: &#x27;...&#x27;,
+  mimeType: &#x27;image/png&#x27;,
+  filename: &#x27;photo.png&#x27;,
+  caption: &#x27;Preview&#x27;
+});
+</code></pre>
+<p>Send a template message:</p>
+<pre class="code"><code>
+const wa = require(&#x27;whatsapp@latest&#x27;);
+
+await wa.sendTemplate({
+  to: &#x27;+1234567890&#x27;,
+  name: &#x27;order_update&#x27;,
+  languageCode: &#x27;en&#x27;,
+  components: []
+});
+</code></pre>
+      </div>
+      
+    </main>
+  </body>
+</html>

@@ -12,7 +12,7 @@
 // - on(event, handler) // not supported (events handled by core)
 
 (function () {
-  const log = require('log@1.0.0').create('whatsapp');
+  const log = require('log@latest').create('whatsapp');
 
   const state = {
     sessionId: 'default',
